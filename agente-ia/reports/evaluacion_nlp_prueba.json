@@ -1,0 +1,972 @@
+{
+ "desarrollo_100": {
+  "v1": {
+   "total": 100,
+   "documento_ok": 84,
+   "paciente_ok": 95,
+   "ambos_ok": 79
+  },
+  "v2": {
+   "total": 100,
+   "documento_ok": 100,
+   "paciente_ok": 100,
+   "ambos_ok": 100
+  }
+ },
+ "prueba_100": {
+  "v1": {
+   "categorias": {
+    "abreviaturas": {
+     "total": 14,
+     "documento_ok": 7,
+     "paciente_ok": 14,
+     "ambos_ok": 7
+    },
+    "tipeo": {
+     "total": 12,
+     "documento_ok": 1,
+     "paciente_ok": 12,
+     "ambos_ok": 1
+    },
+    "terminos_clinicos": {
+     "total": 14,
+     "documento_ok": 6,
+     "paciente_ok": 14,
+     "ambos_ok": 6
+    },
+    "sin_paciente": {
+     "total": 10,
+     "documento_ok": 8,
+     "paciente_ok": 9,
+     "ambos_ok": 7
+    },
+    "sin_documento": {
+     "total": 10,
+     "documento_ok": 10,
+     "paciente_ok": 10,
+     "ambos_ok": 10
+    },
+    "varios_documentos": {
+     "total": 8,
+     "documento_ok": 0,
+     "paciente_ok": 8,
+     "ambos_ok": 0
+    },
+    "negacion": {
+     "total": 8,
+     "documento_ok": 3,
+     "paciente_ok": 8,
+     "ambos_ok": 3
+    },
+    "formatos": {
+     "total": 12,
+     "documento_ok": 12,
+     "paciente_ok": 8,
+     "ambos_ok": 8
+    },
+    "contexto": {
+     "total": 12,
+     "documento_ok": 10,
+     "paciente_ok": 9,
+     "ambos_ok": 7
+    }
+   },
+   "total": {
+    "total": 100,
+    "documento_ok": 57,
+    "paciente_ok": 92,
+    "ambos_ok": 49
+   },
+   "tipos_error": {
+    "aclaracion_innecesaria": 33,
+    "paciente_equivocado": 3,
+    "documento_equivocado": 13,
+    "paciente_parcial": 2
+   },
+   "frases_con_error_critico": 16,
+   "errores": [
+    {
+     "categoria": "abreviaturas",
+     "mensaje": "la hcl de Marco Salas",
+     "esperado": [
+      "historia_clinica",
+      "Marco Salas"
+     ],
+     "obtenido": [
+      null,
+      "Marco Salas"
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "abreviaturas",
+     "mensaje": "h. clinica de Julia Ramos",
+     "esperado": [
+      "historia_clinica",
+      "Julia Ramos"
+     ],
+     "obtenido": [
+      null,
+      "Julia Ramos"
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "abreviaturas",
+     "mensaje": "la OM de Jorge Diaz",
+     "esperado": [
+      "orden_medica",
+      "Jorge Diaz"
+     ],
+     "obtenido": [
+      null,
+      "Jorge Diaz"
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "abreviaturas",
+     "mensaje": "rp de Silvia Leon",
+     "esperado": [
+      "orden_medica",
+      "Silvia Leon"
+     ],
+     "obtenido": [
+      null,
+      "Silvia Leon"
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "abreviaturas",
+     "mensaje": "hemog. de Karina Soto",
+     "esperado": [
+      "resultado_laboratorio",
+      "Karina Soto"
+     ],
+     "obtenido": [
+      null,
+      "Karina Soto"
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "abreviaturas",
+     "mensaje": "eco de Paola Rios",
+     "esperado": [
+      "resultado_laboratorio",
+      "Paola Rios"
+     ],
+     "obtenido": [
+      null,
+      "Paola Rios"
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "abreviaturas",
+     "mensaje": "hist. de Victor Paz",
+     "esperado": [
+      "historia_clinica",
+      "Victor Paz"
+     ],
+     "obtenido": [
+      null,
+      "Victor Paz"
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "tipeo",
+     "mensaje": "la istoria de Marco Salas",
+     "esperado": [
+      "historia_clinica",
+      "Marco Salas"
+     ],
+     "obtenido": [
+      null,
+      "Marco Salas"
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "tipeo",
+     "mensaje": "laboratoro de Teresa Gomez",
+     "esperado": [
+      "resultado_laboratorio",
+      "Teresa Gomez"
+     ],
+     "obtenido": [
+      null,
+      "Teresa Gomez"
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "tipeo",
+     "mensaje": "la reseta de Jorge Diaz",
+     "esperado": [
+      "orden_medica",
+      "Jorge Diaz"
+     ],
+     "obtenido": [
+      null,
+      "Jorge Diaz"
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "tipeo",
+     "mensaje": "expedinte de Raul Campos",
+     "esperado": [
+      "historia_clinica",
+      "Raul Campos"
+     ],
+     "obtenido": [
+      null,
+      "Raul Campos"
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "tipeo",
+     "mensaje": "hemogrma de Karina Soto",
+     "esperado": [
+      "resultado_laboratorio",
+      "Karina Soto"
+     ],
+     "obtenido": [
+      null,
+      "Karina Soto"
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "tipeo",
+     "mensaje": "resultdos de Paola Rios",
+     "esperado": [
+      "resultado_laboratorio",
+      "Paola Rios"
+     ],
+     "obtenido": [
+      null,
+      "Paola Rios"
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "tipeo",
+     "mensaje": "historai clinica de Victor Paz",
+     "esperado": [
+      "historia_clinica",
+      "Victor Paz"
+     ],
+     "obtenido": [
+      null,
+      "Victor Paz"
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "tipeo",
+     "mensaje": "la prescripsion de Gloria Medina",
+     "esperado": [
+      "orden_medica",
+      "Gloria Medina"
+     ],
+     "obtenido": [
+      null,
+      "Gloria Medina"
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "tipeo",
+     "mensaje": "analisys de Ivan Cruz",
+     "esperado": [
+      "resultado_laboratorio",
+      "Ivan Cruz"
+     ],
+     "obtenido": [
+      null,
+      "Ivan Cruz"
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "tipeo",
+     "mensaje": "nesesito la hisotria de Julia Ramos",
+     "esperado": [
+      "historia_clinica",
+      "Julia Ramos"
+     ],
+     "obtenido": [
+      null,
+      "Julia Ramos"
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "tipeo",
+     "mensaje": "examnes de Ruth Vargas",
+     "esperado": [
+      "resultado_laboratorio",
+      "Ruth Vargas"
+     ],
+     "obtenido": [
+      null,
+      "Ruth Vargas"
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "terminos_clinicos",
+     "mensaje": "el control prenatal de Rosa Quispe",
+     "esperado": [
+      "historia_clinica",
+      "Rosa Quispe"
+     ],
+     "obtenido": [
+      null,
+      "Rosa Quispe"
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "terminos_clinicos",
+     "mensaje": "la epicrisis de Marco Salas",
+     "esperado": [
+      "historia_clinica",
+      "Marco Salas"
+     ],
+     "obtenido": [
+      null,
+      "Marco Salas"
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "terminos_clinicos",
+     "mensaje": "la hoja de evolucion de Julia Ramos",
+     "esperado": [
+      "historia_clinica",
+      "Julia Ramos"
+     ],
+     "obtenido": [
+      null,
+      "Julia Ramos"
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "terminos_clinicos",
+     "mensaje": "el partograma de Teresa Gomez",
+     "esperado": [
+      "historia_clinica",
+      "Teresa Gomez"
+     ],
+     "obtenido": [
+      null,
+      "Teresa Gomez"
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "terminos_clinicos",
+     "mensaje": "la anamnesis de Ruth Vargas",
+     "esperado": [
+      "historia_clinica",
+      "Ruth Vargas"
+     ],
+     "obtenido": [
+      null,
+      "Ruth Vargas"
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "terminos_clinicos",
+     "mensaje": "el tamizaje neonatal de Nancy Rojas",
+     "esperado": [
+      "resultado_laboratorio",
+      "Nancy Rojas"
+     ],
+     "obtenido": [
+      null,
+      "Nancy Rojas"
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "terminos_clinicos",
+     "mensaje": "el urocultivo de Jorge Diaz",
+     "esperado": [
+      "resultado_laboratorio",
+      "Jorge Diaz"
+     ],
+     "obtenido": [
+      null,
+      "Jorge Diaz"
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "terminos_clinicos",
+     "mensaje": "la hemoglobina de Silvia Leon",
+     "esperado": [
+      "resultado_laboratorio",
+      "Silvia Leon"
+     ],
+     "obtenido": [
+      null,
+      "Silvia Leon"
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "sin_paciente",
+     "mensaje": "quiero ver la epicrisis",
+     "esperado": [
+      "historia_clinica",
+      null
+     ],
+     "obtenido": [
+      null,
+      null
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "sin_paciente",
+     "mensaje": "los analisis de ayer",
+     "esperado": [
+      "resultado_laboratorio",
+      null
+     ],
+     "obtenido": [
+      "resultado_laboratorio",
+      "Ayer"
+     ],
+     "errores": [
+      "paciente_equivocado"
+     ]
+    },
+    {
+     "categoria": "sin_paciente",
+     "mensaje": "tamizaje por favor",
+     "esperado": [
+      "resultado_laboratorio",
+      null
+     ],
+     "obtenido": [
+      null,
+      null
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "varios_documentos",
+     "mensaje": "hc y labo de Rosa Quispe",
+     "esperado": [
+      null,
+      "Rosa Quispe"
+     ],
+     "obtenido": [
+      "historia_clinica",
+      "Rosa Quispe"
+     ],
+     "errores": [
+      "documento_equivocado"
+     ]
+    },
+    {
+     "categoria": "varios_documentos",
+     "mensaje": "la receta y el hemograma de Marco Salas",
+     "esperado": [
+      null,
+      "Marco Salas"
+     ],
+     "obtenido": [
+      "orden_medica",
+      "Marco Salas"
+     ],
+     "errores": [
+      "documento_equivocado"
+     ]
+    },
+    {
+     "categoria": "varios_documentos",
+     "mensaje": "epicrisis y resultados de Julia Ramos",
+     "esperado": [
+      null,
+      "Julia Ramos"
+     ],
+     "obtenido": [
+      "resultado_laboratorio",
+      "Julia Ramos"
+     ],
+     "errores": [
+      "documento_equivocado"
+     ]
+    },
+    {
+     "categoria": "varios_documentos",
+     "mensaje": "la historia, los analisis y la receta de Teresa Gomez",
+     "esperado": [
+      null,
+      "Teresa Gomez"
+     ],
+     "obtenido": [
+      "orden_medica",
+      "Teresa Gomez"
+     ],
+     "errores": [
+      "documento_equivocado"
+     ]
+    },
+    {
+     "categoria": "varios_documentos",
+     "mensaje": "ordenes y examenes de Ruth Vargas",
+     "esperado": [
+      null,
+      "Ruth Vargas"
+     ],
+     "obtenido": [
+      "orden_medica",
+      "Ruth Vargas"
+     ],
+     "errores": [
+      "documento_equivocado"
+     ]
+    },
+    {
+     "categoria": "varios_documentos",
+     "mensaje": "el expediente con sus resultados de Nancy Rojas",
+     "esperado": [
+      null,
+      "Nancy Rojas"
+     ],
+     "obtenido": [
+      "resultado_laboratorio",
+      "Nancy Rojas"
+     ],
+     "errores": [
+      "documento_equivocado"
+     ]
+    },
+    {
+     "categoria": "varios_documentos",
+     "mensaje": "la ecografia y la historia de Paola Rios",
+     "esperado": [
+      null,
+      "Paola Rios"
+     ],
+     "obtenido": [
+      "historia_clinica",
+      "Paola Rios"
+     ],
+     "errores": [
+      "documento_equivocado"
+     ]
+    },
+    {
+     "categoria": "varios_documentos",
+     "mensaje": "tratamiento y laboratorio de Karina Soto",
+     "esperado": [
+      null,
+      "Karina Soto"
+     ],
+     "obtenido": [
+      "resultado_laboratorio",
+      "Karina Soto"
+     ],
+     "errores": [
+      "documento_equivocado"
+     ]
+    },
+    {
+     "categoria": "negacion",
+     "mensaje": "no la receta, la historia de Rosa Quispe",
+     "esperado": [
+      "historia_clinica",
+      "Rosa Quispe"
+     ],
+     "obtenido": [
+      "orden_medica",
+      "Rosa Quispe"
+     ],
+     "errores": [
+      "documento_equivocado"
+     ]
+    },
+    {
+     "categoria": "negacion",
+     "mensaje": "no necesito la historia, solo el hemograma de Julia Ramos",
+     "esperado": [
+      "resultado_laboratorio",
+      "Julia Ramos"
+     ],
+     "obtenido": [
+      "historia_clinica",
+      "Julia Ramos"
+     ],
+     "errores": [
+      "documento_equivocado"
+     ]
+    },
+    {
+     "categoria": "negacion",
+     "mensaje": "sin los analisis, solo la epicrisis de Nancy Rojas",
+     "esperado": [
+      "historia_clinica",
+      "Nancy Rojas"
+     ],
+     "obtenido": [
+      "resultado_laboratorio",
+      "Nancy Rojas"
+     ],
+     "errores": [
+      "documento_equivocado"
+     ]
+    },
+    {
+     "categoria": "negacion",
+     "mensaje": "no quiero la orden sino el expediente de Jorge Diaz",
+     "esperado": [
+      "historia_clinica",
+      "Jorge Diaz"
+     ],
+     "obtenido": [
+      "orden_medica",
+      "Jorge Diaz"
+     ],
+     "errores": [
+      "documento_equivocado"
+     ]
+    },
+    {
+     "categoria": "negacion",
+     "mensaje": "perdon, mejor el tamizaje de Silvia Leon",
+     "esperado": [
+      "resultado_laboratorio",
+      "Silvia Leon"
+     ],
+     "obtenido": [
+      null,
+      "Silvia Leon"
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "formatos",
+     "mensaje": "resultados del DNI 45 678 912",
+     "esperado": [
+      "resultado_laboratorio",
+      "45678912"
+     ],
+     "obtenido": [
+      "resultado_laboratorio",
+      "DNI"
+     ],
+     "errores": [
+      "paciente_equivocado"
+     ]
+    },
+    {
+     "categoria": "formatos",
+     "mensaje": "receta para el dni 70.123.456",
+     "esperado": [
+      "orden_medica",
+      "70123456"
+     ],
+     "obtenido": [
+      "orden_medica",
+      null
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "formatos",
+     "mensaje": "la receta de Maria del Carmen Huaman",
+     "esperado": [
+      "orden_medica",
+      "Maria Del Carmen Huaman"
+     ],
+     "obtenido": [
+      "orden_medica",
+      "Carmen Huaman"
+     ],
+     "errores": [
+      "paciente_parcial"
+     ]
+    },
+    {
+     "categoria": "formatos",
+     "mensaje": "historia de Jose de la Torre",
+     "esperado": [
+      "historia_clinica",
+      "Jose De La Torre"
+     ],
+     "obtenido": [
+      "historia_clinica",
+      "Torre"
+     ],
+     "errores": [
+      "paciente_parcial"
+     ]
+    },
+    {
+     "categoria": "contexto",
+     "mensaje": "buenos dias, para la Dra. Torres, la receta de Hugo Pinto",
+     "esperado": [
+      "orden_medica",
+      "Hugo Pinto"
+     ],
+     "obtenido": [
+      "orden_medica",
+      null
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "contexto",
+     "mensaje": "de parte de la obstetra Ana Diaz, la epicrisis de Rosa Quispe",
+     "esperado": [
+      "historia_clinica",
+      "Rosa Quispe"
+     ],
+     "obtenido": [
+      null,
+      "Rosa Quispe"
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "contexto",
+     "mensaje": "para la junta medica de las 10 necesito el expediente de Marco Salas",
+     "esperado": [
+      "historia_clinica",
+      "Marco Salas"
+     ],
+     "obtenido": [
+      "historia_clinica",
+      null
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    },
+    {
+     "categoria": "contexto",
+     "mensaje": "la paciente Teresa Gomez trae resultados, quiero ver los de laboratorio",
+     "esperado": [
+      "resultado_laboratorio",
+      "Teresa Gomez"
+     ],
+     "obtenido": [
+      "resultado_laboratorio",
+      "Teresa Gomez Trae"
+     ],
+     "errores": [
+      "paciente_equivocado"
+     ]
+    },
+    {
+     "categoria": "contexto",
+     "mensaje": "por indicacion del jefe de servicio, la historia de Silvia Leon",
+     "esperado": [
+      "historia_clinica",
+      "Silvia Leon"
+     ],
+     "obtenido": [
+      "orden_medica",
+      "Silvia Leon"
+     ],
+     "errores": [
+      "documento_equivocado"
+     ]
+    }
+   ]
+  },
+  "v2": {
+   "categorias": {
+    "abreviaturas": {
+     "total": 14,
+     "documento_ok": 14,
+     "paciente_ok": 14,
+     "ambos_ok": 14
+    },
+    "tipeo": {
+     "total": 12,
+     "documento_ok": 12,
+     "paciente_ok": 12,
+     "ambos_ok": 12
+    },
+    "terminos_clinicos": {
+     "total": 14,
+     "documento_ok": 14,
+     "paciente_ok": 13,
+     "ambos_ok": 13
+    },
+    "sin_paciente": {
+     "total": 10,
+     "documento_ok": 10,
+     "paciente_ok": 9,
+     "ambos_ok": 9
+    },
+    "sin_documento": {
+     "total": 10,
+     "documento_ok": 10,
+     "paciente_ok": 10,
+     "ambos_ok": 10
+    },
+    "varios_documentos": {
+     "total": 8,
+     "documento_ok": 8,
+     "paciente_ok": 8,
+     "ambos_ok": 8
+    },
+    "negacion": {
+     "total": 8,
+     "documento_ok": 8,
+     "paciente_ok": 8,
+     "ambos_ok": 8
+    },
+    "formatos": {
+     "total": 12,
+     "documento_ok": 12,
+     "paciente_ok": 12,
+     "ambos_ok": 12
+    },
+    "contexto": {
+     "total": 12,
+     "documento_ok": 11,
+     "paciente_ok": 12,
+     "ambos_ok": 11
+    }
+   },
+   "total": {
+    "total": 100,
+    "documento_ok": 99,
+    "paciente_ok": 98,
+    "ambos_ok": 97
+   },
+   "tipos_error": {
+    "paciente_equivocado": 2,
+    "aclaracion_innecesaria": 1
+   },
+   "frases_con_error_critico": 2,
+   "errores": [
+    {
+     "categoria": "terminos_clinicos",
+     "mensaje": "la receta de sulfato ferroso de Victor Paz",
+     "esperado": [
+      "orden_medica",
+      "Victor Paz"
+     ],
+     "obtenido": [
+      "orden_medica",
+      "Sulfato Ferroso De Victor Paz"
+     ],
+     "errores": [
+      "paciente_equivocado"
+     ]
+    },
+    {
+     "categoria": "sin_paciente",
+     "mensaje": "los analisis de ayer",
+     "esperado": [
+      "resultado_laboratorio",
+      null
+     ],
+     "obtenido": [
+      "resultado_laboratorio",
+      "Ayer"
+     ],
+     "errores": [
+      "paciente_equivocado"
+     ]
+    },
+    {
+     "categoria": "contexto",
+     "mensaje": "por indicacion del jefe de servicio, la historia de Silvia Leon",
+     "esperado": [
+      "historia_clinica",
+      "Silvia Leon"
+     ],
+     "obtenido": [
+      null,
+      "Silvia Leon"
+     ],
+     "errores": [
+      "aclaracion_innecesaria"
+     ]
+    }
+   ]
+  }
+ }
+}

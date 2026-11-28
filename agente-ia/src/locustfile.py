@@ -12,6 +12,7 @@ Uso (con la API en ejecución sobre MySQL):
            --reset-stats --csv reports/locust_200
 Variables de entorno:
     PAUSA_MEDIA_S   pausa media entre solicitudes de un mismo trabajador (por defecto 10 s)
+    AGENTE_API_KEY  clave de API del agente, si la exige
 """
 import itertools
 import os
@@ -27,6 +28,7 @@ ROL_API = {"medico": "MEDICO", "enfermeria": "ENFERMERIA", "administrativo": "AD
 PAUSA_MEDIA_S = float(os.getenv("PAUSA_MEDIA_S", "10"))
 _ESC = pd.read_csv(DATA_DIR / "escenarios_evaluacion.csv")
 _IDS = itertools.count(2000)
+CABECERAS = {"X-API-Key": os.environ["AGENTE_API_KEY"]} if os.getenv("AGENTE_API_KEY") else {}
 
 
 class Trabajador(HttpUser):
@@ -45,4 +47,4 @@ class Trabajador(HttpUser):
         self.client.post("/api/evaluaracceso", name="evaluaracceso", json={
             "usuario_id": self.id_usuario, "rol": ROL_API[r.rol_usuario], "tipo_documento": r.tipo_documento,
             "relacion_paciente": r.relacion_paciente, "autorizacion_excepcional": bool(r.autorizacion_excepcional),
-            "hora_acceso": r.hora_acceso})
+            "hora_acceso": r.hora_acceso}, headers=CABECERAS)

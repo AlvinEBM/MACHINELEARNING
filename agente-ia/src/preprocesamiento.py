@@ -27,7 +27,15 @@ FEATURES_LOGISTICA = FEATURES_ARBOL + ["frecuencia_std"]
 # Isolation Forest: comportamiento (frecuencia/velocidad, horario y desviación habitual)
 # (las variables se eligieron con el conjunto de validación: horario, frecuencia o velocidad de
 #  solicitudes por hora, desviación respecto de la frecuencia habitual del rol y el rol)
-FEATURES_ISOLATION = ["hora_num", "frecuencia_accesos", "desviacion_rol"] + COL_ROL
+#
+# Versión 2 (revisión del informe): la hora se codifica en forma cíclica (seno y coseno), porque como número
+# lineal las 23:30 y las 00:30 quedaban en extremos opuestos y los accesos de madrugada de un médico se
+# confundían con la guardia; y se añade la frecuencia de accesos cuando la solicitud es a un paciente SIN
+# relación, que distingue la consulta repetida de historias ajenas aunque la frecuencia total parezca normal.
+# La selección se hizo con el conjunto de validación (src/analisis_anomalias.py).
+FEATURES_ISOLATION_V1 = ["hora_num", "frecuencia_accesos", "desviacion_rol"] + COL_ROL
+FEATURES_ISOLATION = ["hora_sin", "hora_cos", "frecuencia_accesos", "desviacion_rol",
+                      "frecuencia_sin_relacion"] + COL_ROL
 
 NOMBRES_LEGIBLES = {
     "rol_medico": "rol médico", "rol_enfermeria": "rol enfermería",
@@ -88,6 +96,11 @@ class Preprocesador:
             for f, r in zip(b["frecuencia_accesos"], b["_rol"])
         ]
         b["desviacion_rol"] = b["desviacion_rol"].round(3)
+        angulo = 2 * np.pi * b["hora_num"] / 24
+        b["hora_sin"] = np.sin(angulo).round(4)
+        b["hora_cos"] = np.cos(angulo).round(4)
+        # solicitudes del usuario en la última hora cuando la solicitud actual es a un paciente sin relación
+        b["frecuencia_sin_relacion"] = b["frecuencia_accesos"] * b["rel_sin_relacion"]
         return b.drop(columns=["_rol"])
 
     def fit_transform(self, df: pd.DataFrame) -> pd.DataFrame:

@@ -9,6 +9,7 @@ Análisis complementarios solicitados en la revisión del informe.
   4. Sensibilidad de los umbrales de Isolation Forest (advertencia / crítico) y de la Regresión
      Logística (autorizar / aprobación), evaluada en el conjunto de VALIDACIÓN.
   5. Desglose de las 100 anomalías de la muestra: detección, rechazo por permisos y bloqueo final.
+  6. Priorización de la cola de aprobaciones: AUC de la legitimidad (RL) y del puntaje (IF) entre las derivadas.
 
 Uso:  python -m src.analisis_complementario      (genera reports/analisis_complementario.json)
 """
@@ -254,9 +255,29 @@ def desglose_anomalias() -> dict:
             "rechazadas_final": int((final == RECH).sum()), "derivadas_final": int((final == REQ).sum())}
 
 
+def priorizacion() -> dict:
+    """¿Sirve la legitimidad de la Regresión Logística para ordenar la cola de aprobaciones?
+
+    Entre las solicitudes que el agente deriva a aprobación, se mide con el AUC qué tan bien separa cada puntaje
+    las anomalías de los eventos normales (1 = separación perfecta; 0,5 = azar).
+    """
+    from sklearn.metrics import roc_auc_score
+    out = {}
+    for nombre, df in _conjuntos().items():
+        d_arb, s, legit = _componentes(df)
+        final = decidir(d_arb, s, legit)
+        m = final == REQ
+        a = df["anomalia"].values[m]
+        if 0 < a.sum() < len(a):
+            out[nombre] = {"derivadas": int(m.sum()), "anomalias_derivadas": int(a.sum()),
+                           "auc_legitimidad_rl": round(float(roc_auc_score(a, -legit[m])), 3),
+                           "auc_puntaje_if": round(float(roc_auc_score(a, s[m])), 3)}
+    return out
+
+
 def main():
     res = {"generacion": auditoria_generacion(), "muestra": muestra_experimental(), "ablacion": ablacion(),
-           "sensibilidad": sensibilidad(), "anomalias_muestra": desglose_anomalias()}
+           "sensibilidad": sensibilidad(), "anomalias_muestra": desglose_anomalias(), "priorizacion": priorizacion()}
     (REPORTS_DIR / "analisis_complementario.json").write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str),
                                                             encoding="utf-8")
     print(json.dumps({k: res[k] for k in ("generacion", "muestra", "ablacion", "anomalias_muestra")},

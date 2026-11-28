@@ -54,3 +54,32 @@ def test_auditoria_registra_todo(agente):
 def test_nlp_interpreta_solicitud():
     r = interpretar("necesito la HC del paciente García")
     assert r["tipo_documento"] == "historia_clinica" and r["paciente"] == "García"
+
+
+def test_nlp_abreviatura_y_tipeo():
+    assert interpretar("la hcl de Marco Salas")["tipo_documento"] == "historia_clinica"
+    assert interpretar("la reseta de Jorge Diaz")["tipo_documento"] == "orden_medica"
+
+
+def test_nlp_varios_documentos_pide_aclaracion():
+    r = interpretar("la receta y el hemograma de Ana Flores")
+    assert r["tipo_documento"] is None and r["aclaracion"] == "varios_documentos" and r["paciente"] == "Ana Flores"
+
+
+def test_nlp_negacion_y_personal():
+    r = interpretar("no la receta, la historia de Rosa Quispe")
+    assert r["tipo_documento"] == "historia_clinica"
+    assert interpretar("el Dr. Ramos me pidio los analisis de Lucia Vega")["paciente"] == "Lucia Vega"
+
+
+def test_cadena_auditoria_detecta_alteracion(tmp_path):
+    import sqlalchemy as sa
+    aud = Auditoria(f"sqlite:///{tmp_path / 'a.db'}")
+    ag = AgenteAcceso(aud)
+    for i in range(5):
+        ag.procesar_solicitud(10 + i, "MEDICO", "historia_clinica", "sin_relacion", "10:00", False, 2)
+    assert aud.verificar_cadena()["integra"]
+    with aud.engine.begin() as cx:  # SQLite no tiene los triggers de MySQL: se simula a un atacante
+        cx.execute(sa.text("UPDATE access_logs SET decision='AUTORIZAR' WHERE id_log=3"))
+    r = aud.verificar_cadena()
+    assert not r["integra"] and r["problemas"][0]["id_log"] == 3

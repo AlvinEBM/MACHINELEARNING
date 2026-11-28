@@ -7,11 +7,24 @@ SQLite (desarrollo) y con MySQL/PostgreSQL (integración), según AGENTE_DB_URL.
 
 En MySQL, las tablas se crean con el script BD_agente_ia.sql, que además añade triggers que
 impiden modificar o borrar registros de auditoría.
+
+Integridad verificable (revisión del informe): cada registro guarda el código HMAC-SHA256 de su contenido
+encadenado con el código del registro anterior (hash_anterior -> hash_registro). La clave (AGENTE_AUDIT_KEY)
+la conoce solo el microservicio, no la base de datos; por eso, aunque un administrador de la base desactive los
+triggers y modifique, borre o inserte filas, no puede recalcular los códigos, y src/verificar_auditoria.py
+señala el primer registro alterado. La cabeza de la cadena (último id y último código) se guarda en la tabla
+audit_chain y se bloquea con SELECT ... FOR UPDATE, de modo que dos procesos no pueden encadenar a la vez.
 """
+import hashlib
+import hmac
+import json
+import os
+import threading
 from datetime import datetime, timedelta
 
+import numpy as np
 from sqlalchemy import (Boolean, Column, DateTime, Enum, Float, Integer, String, Text, create_engine, func,
-                        select)
+                        inspect, select, text)
 from sqlalchemy.orm import declarative_base, sessionmaker
 
 from .config import DB_URL, VENTANA_FRECUENCIA_MIN
@@ -42,6 +55,46 @@ class AccessLog(Base):
     solicitud_texto = Column(Text, nullable=True)
     tiempo_respuesta_ms = Column(Float, nullable=False)
     fecha = Column(DateTime, nullable=False, default=datetime.now, index=True)
+    hash_anterior = Column(String(64), nullable=True)
+    hash_registro = Column(String(64), nullable=True)
+
+
+class AuditChain(Base):
+    """Cabeza de la cadena de integridad (una sola fila, id = 1)."""
+    __tablename__ = "audit_chain"
+
+    id = Column(Integer, primary_key=True)
+    ultimo_id_log = Column(Integer, nullable=True)
+    ultimo_hash = Column(String(64), nullable=False)
+
+
+GENESIS = "0" * 64
+CAMPOS_HASH = ["id_usuario", "rol", "id_documento", "id_paciente", "tipo_documento", "relacion_paciente",
+               "hora_acceso", "frecuencia_accesos", "autorizacion_excepcional", "decision", "decision_arbol",
+               "score_anomalia", "nivel_alerta", "prob_legitimidad", "explicacion", "solicitud_texto",
+               "tiempo_respuesta_ms", "fecha"]
+
+
+def _canonico(v):
+    """Representación estable de un valor, igual al escribirlo y al leerlo de SQLite o MySQL."""
+    if v is None:
+        return None
+    if isinstance(v, bool):
+        return int(v)
+    if isinstance(v, float):       # MySQL FLOAT es de precisión simple
+        return repr(float(np.float32(v)))
+    if isinstance(v, datetime):
+        return v.replace(microsecond=0).isoformat()
+    return v
+
+
+def calcular_hash(datos: dict, hash_anterior: str, clave: bytes | None) -> str:
+    contenido = json.dumps({c: _canonico(datos.get(c)) for c in CAMPOS_HASH}, ensure_ascii=False,
+                           sort_keys=True, separators=(",", ":"))
+    mensaje = (hash_anterior + "|" + contenido).encode("utf-8")
+    if clave:
+        return hmac.new(clave, mensaje, hashlib.sha256).hexdigest()
+    return hashlib.sha256(mensaje).hexdigest()
 
 
 class AnomalyAlert(Base):
@@ -63,13 +116,78 @@ class Auditoria:
         self.engine = create_engine(db_url, connect_args=conexion, pool_pre_ping=True)
         Base.metadata.create_all(self.engine)  # solo crea las tablas que no existen
         self.Session = sessionmaker(bind=self.engine, expire_on_commit=False)
+        clave = os.getenv("AGENTE_AUDIT_KEY")
+        self.clave = clave.encode("utf-8") if clave else None
+        if not self.clave:
+            print("[auditoria] AVISO: AGENTE_AUDIT_KEY no está definida; la cadena usa SHA-256 sin clave "
+                  "(detecta cambios accidentales, pero no impide que alguien recalcule la cadena).")
+        self._candado = threading.Lock()
+        self.encadenado = self._preparar_cadena()
+
+    def _preparar_cadena(self) -> bool:
+        """Añade las columnas de la cadena a una tabla access_logs creada con una versión anterior."""
+        columnas = {c["name"] for c in inspect(self.engine).get_columns("access_logs")}
+        try:
+            with self.engine.begin() as cx:
+                for c in ("hash_anterior", "hash_registro"):
+                    if c not in columnas:
+                        cx.execute(text(f"ALTER TABLE access_logs ADD COLUMN {c} VARCHAR(64) NULL"))
+            return True
+        except Exception as e:  # el usuario de la base no tiene permiso ALTER
+            print(f"[auditoria] AVISO: no se pudo activar la cadena de integridad: {e}")
+            return False
 
     def registrar(self, **datos) -> int:
-        with self.Session() as s:
+        datos.setdefault("fecha", datetime.now().replace(microsecond=0))
+        with self._candado, self.Session() as s:
+            if self.encadenado:
+                cabeza = s.scalars(select(AuditChain).where(AuditChain.id == 1).with_for_update()).first()
+                if cabeza is None:
+                    cabeza = AuditChain(id=1, ultimo_id_log=None, ultimo_hash=GENESIS)
+                    s.add(cabeza)
+                    s.flush()
+                datos["hash_anterior"] = cabeza.ultimo_hash
+                datos["hash_registro"] = calcular_hash(datos, cabeza.ultimo_hash, self.clave)
             log = AccessLog(**datos)
             s.add(log)
+            s.flush()
+            if self.encadenado:
+                cabeza.ultimo_id_log = log.id_log
+                cabeza.ultimo_hash = datos["hash_registro"]
             s.commit()
             return log.id_log
+
+    def verificar_cadena(self, lote: int = 5000) -> dict:
+        """Recalcula la cadena completa y devuelve el primer registro alterado, si lo hay."""
+        anterior, revisados, primero = GENESIS, 0, None
+        problemas = []
+        with self.Session() as s:
+            q = select(AccessLog).where(AccessLog.hash_registro.is_not(None)).order_by(AccessLog.id_log)
+            for log in s.scalars(q.execution_options(yield_per=lote)):
+                d = {c: getattr(log, c) for c in CAMPOS_HASH}
+                primero = primero or log.id_log
+                if log.hash_anterior != anterior:
+                    problemas.append({"id_log": log.id_log, "problema": "enlace roto (falta o se insertó un registro)"})
+                if calcular_hash(d, log.hash_anterior or "", self.clave) != log.hash_registro:
+                    problemas.append({"id_log": log.id_log, "problema": "contenido modificado"})
+                anterior = log.hash_registro
+                revisados += 1
+                if len(problemas) >= 20:
+                    break
+            cabeza = s.get(AuditChain, 1)
+            if cabeza is not None and not problemas and cabeza.ultimo_hash != anterior:
+                problemas.append({"id_log": cabeza.ultimo_id_log, "problema": "se borraron los últimos registros"})
+            sin_cadena = s.scalar(select(func.count(AccessLog.id_log)).where(AccessLog.hash_registro.is_(None))) or 0
+            if primero is not None:
+                intrusos = s.scalars(select(AccessLog.id_log).where(AccessLog.hash_registro.is_(None),
+                                                                    AccessLog.id_log > primero).limit(20)).all()
+                problemas += [{"id_log": i, "problema": "registro sin código de integridad dentro de la cadena"}
+                              for i in intrusos]
+                sin_cadena -= s.scalar(select(func.count(AccessLog.id_log)).where(
+                    AccessLog.hash_registro.is_(None), AccessLog.id_log > primero)) or 0
+        return {"integra": not problemas, "registros_verificados": revisados, "primer_id_encadenado": primero,
+                "registros_anteriores_sin_cadena": int(sin_cadena), "problemas": problemas,
+                "con_clave": bool(self.clave)}
 
     def registrar_alerta(self, id_log: int, id_usuario: int, score: float, nivel: str, descripcion: str) -> int:
         with self.Session() as s:

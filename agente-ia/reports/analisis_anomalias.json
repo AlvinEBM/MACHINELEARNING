@@ -1,0 +1,1060 @@
+{
+ "seleccion_atributos_validacion": [
+  {
+   "conjunto": "V1: hora lineal + frecuencia + desviación + rol",
+   "validacion": {
+    "recall": 0.9053,
+    "falsas_alarmas": 0.0119,
+    "precision": 0.8687,
+    "roc_auc": 0.9908,
+    "no_detectadas": 9
+   },
+   "prueba": {
+    "recall": 0.906,
+    "falsas_alarmas": 0.0084,
+    "precision": 0.9217,
+    "roc_auc": 0.9946,
+    "no_detectadas": 11
+   },
+   "muestra_330": {
+    "recall": 0.87,
+    "falsas_alarmas": 0.0,
+    "precision": 1.0,
+    "roc_auc": 0.9953,
+    "no_detectadas": 13
+   }
+  },
+  {
+   "conjunto": "hora cíclica + frecuencia + desviación + rol",
+   "validacion": {
+    "recall": 0.9158,
+    "falsas_alarmas": 0.01,
+    "precision": 0.8878,
+    "roc_auc": 0.9968,
+    "no_detectadas": 8
+   },
+   "prueba": {
+    "recall": 0.9316,
+    "falsas_alarmas": 0.0047,
+    "precision": 0.9561,
+    "roc_auc": 0.9977,
+    "no_detectadas": 8
+   },
+   "muestra_330": {
+    "recall": 0.92,
+    "falsas_alarmas": 0.0,
+    "precision": 1.0,
+    "roc_auc": 0.9984,
+    "no_detectadas": 8
+   }
+  },
+  {
+   "conjunto": "hora cíclica + ... + indicador sin relación",
+   "validacion": {
+    "recall": 0.8842,
+    "falsas_alarmas": 0.0137,
+    "precision": 0.8485,
+    "roc_auc": 0.9927,
+    "no_detectadas": 11
+   },
+   "prueba": {
+    "recall": 0.8974,
+    "falsas_alarmas": 0.0056,
+    "precision": 0.9459,
+    "roc_auc": 0.9961,
+    "no_detectadas": 12
+   },
+   "muestra_330": {
+    "recall": 0.89,
+    "falsas_alarmas": 0.0043,
+    "precision": 0.9889,
+    "roc_auc": 0.9976,
+    "no_detectadas": 11
+   }
+  },
+  {
+   "conjunto": "V2: hora cíclica + ... + frecuencia sin relación",
+   "validacion": {
+    "recall": 0.9368,
+    "falsas_alarmas": 0.0018,
+    "precision": 0.978,
+    "roc_auc": 0.9994,
+    "no_detectadas": 6
+   },
+   "prueba": {
+    "recall": 0.9487,
+    "falsas_alarmas": 0.0056,
+    "precision": 0.9487,
+    "roc_auc": 0.9979,
+    "no_detectadas": 6
+   },
+   "muestra_330": {
+    "recall": 0.93,
+    "falsas_alarmas": 0.0,
+    "precision": 1.0,
+    "roc_auc": 0.9993,
+    "no_detectadas": 7
+   }
+  },
+  {
+   "conjunto": "V2 + indicador de madrugada (00:00-05:59)",
+   "validacion": {
+    "recall": 0.8211,
+    "falsas_alarmas": 0.0182,
+    "precision": 0.7959,
+    "roc_auc": 0.9909,
+    "no_detectadas": 17
+   },
+   "prueba": {
+    "recall": 0.8632,
+    "falsas_alarmas": 0.0093,
+    "precision": 0.9099,
+    "roc_auc": 0.9931,
+    "no_detectadas": 16
+   },
+   "muestra_330": {
+    "recall": 0.85,
+    "falsas_alarmas": 0.0087,
+    "precision": 0.977,
+    "roc_auc": 0.9938,
+    "no_detectadas": 15
+   }
+  },
+  {
+   "conjunto": "V2 + historia clínica sin relación",
+   "validacion": {
+    "recall": 0.8526,
+    "falsas_alarmas": 0.0109,
+    "precision": 0.871,
+    "roc_auc": 0.9929,
+    "no_detectadas": 14
+   },
+   "prueba": {
+    "recall": 0.8291,
+    "falsas_alarmas": 0.013,
+    "precision": 0.8739,
+    "roc_auc": 0.9885,
+    "no_detectadas": 20
+   },
+   "muestra_330": {
+    "recall": 0.88,
+    "falsas_alarmas": 0.0174,
+    "precision": 0.9565,
+    "roc_auc": 0.9917,
+    "no_detectadas": 12
+   }
+  }
+ ],
+ "atributos_v1": [
+  "hora_num",
+  "frecuencia_accesos",
+  "desviacion_rol",
+  "rol_medico",
+  "rol_enfermeria",
+  "rol_administrativo",
+  "rol_administrador"
+ ],
+ "atributos_v2": [
+  "hora_sin",
+  "hora_cos",
+  "frecuencia_accesos",
+  "desviacion_rol",
+  "frecuencia_sin_relacion",
+  "rol_medico",
+  "rol_enfermeria",
+  "rol_administrativo",
+  "rol_administrador"
+ ],
+ "v1": {
+  "validacion": {
+   "recall": 0.9053,
+   "falsas_alarmas": 0.0119,
+   "precision": 0.8687,
+   "roc_auc": 0.9908,
+   "no_detectadas": 9,
+   "por_tipo": {
+    "curioseo": {
+     "anomalias": 29,
+     "detectadas": 24
+    },
+    "madrugada": {
+     "anomalias": 27,
+     "detectadas": 23
+    },
+    "masivo": {
+     "anomalias": 39,
+     "detectadas": 39
+    }
+   },
+   "criticas": 40,
+   "advertencias": 46,
+   "anomalias_autorizadas_por_agente": 1,
+   "falsos_negativos": [
+    {
+     "tipo": "madrugada",
+     "rol": "medico",
+     "documento": "resultado_laboratorio",
+     "relacion": "sin_relacion",
+     "hora": "03:41",
+     "frecuencia": 19,
+     "puntaje": 0.534,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "curioseo",
+     "rol": "enfermeria",
+     "documento": "historia_clinica",
+     "relacion": "sin_relacion",
+     "hora": "15:16",
+     "frecuencia": 28,
+     "puntaje": 0.497,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "curioseo",
+     "rol": "enfermeria",
+     "documento": "historia_clinica",
+     "relacion": "sin_relacion",
+     "hora": "12:16",
+     "frecuencia": 32,
+     "puntaje": 0.604,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "madrugada",
+     "rol": "medico",
+     "documento": "resultado_laboratorio",
+     "relacion": "sin_relacion",
+     "hora": "04:38",
+     "frecuencia": 23,
+     "puntaje": 0.652,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "curioseo",
+     "rol": "enfermeria",
+     "documento": "historia_clinica",
+     "relacion": "sin_relacion",
+     "hora": "08:57",
+     "frecuencia": 27,
+     "puntaje": 0.454,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "madrugada",
+     "rol": "medico",
+     "documento": "resultado_laboratorio",
+     "relacion": "sin_relacion",
+     "hora": "04:28",
+     "frecuencia": 18,
+     "puntaje": 0.409,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "madrugada",
+     "rol": "medico",
+     "documento": "historia_clinica",
+     "relacion": "sin_relacion",
+     "hora": "02:38",
+     "frecuencia": 16,
+     "puntaje": 0.484,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "curioseo",
+     "rol": "medico",
+     "documento": "historia_clinica",
+     "relacion": "sin_relacion",
+     "hora": "16:20",
+     "frecuencia": 26,
+     "puntaje": 0.58,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "curioseo",
+     "rol": "enfermeria",
+     "documento": "historia_clinica",
+     "relacion": "sin_relacion",
+     "hora": "11:05",
+     "frecuencia": 32,
+     "puntaje": 0.584,
+     "decision_esperada": "AUTORIZAR",
+     "decision_agente": "AUTORIZAR"
+    }
+   ]
+  },
+  "prueba": {
+   "recall": 0.906,
+   "falsas_alarmas": 0.0084,
+   "precision": 0.9217,
+   "roc_auc": 0.9946,
+   "no_detectadas": 11,
+   "por_tipo": {
+    "curioseo": {
+     "anomalias": 33,
+     "detectadas": 27
+    },
+    "madrugada": {
+     "anomalias": 42,
+     "detectadas": 37
+    },
+    "masivo": {
+     "anomalias": 42,
+     "detectadas": 42
+    }
+   },
+   "criticas": 50,
+   "advertencias": 56,
+   "anomalias_autorizadas_por_agente": 0,
+   "falsos_negativos": [
+    {
+     "tipo": "madrugada",
+     "rol": "medico",
+     "documento": "historia_clinica",
+     "relacion": "sin_relacion",
+     "hora": "02:33",
+     "frecuencia": 21,
+     "puntaje": 0.68,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "curioseo",
+     "rol": "medico",
+     "documento": "historia_clinica",
+     "relacion": "sin_relacion",
+     "hora": "11:24",
+     "frecuencia": 29,
+     "puntaje": 0.616,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "curioseo",
+     "rol": "enfermeria",
+     "documento": "historia_clinica",
+     "relacion": "sin_relacion",
+     "hora": "12:46",
+     "frecuencia": 34,
+     "puntaje": 0.653,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "madrugada",
+     "rol": "medico",
+     "documento": "historia_clinica",
+     "relacion": "sin_relacion",
+     "hora": "03:51",
+     "frecuencia": 22,
+     "puntaje": 0.652,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "madrugada",
+     "rol": "medico",
+     "documento": "historia_clinica",
+     "relacion": "sin_relacion",
+     "hora": "03:59",
+     "frecuencia": 18,
+     "puntaje": 0.441,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "madrugada",
+     "rol": "medico",
+     "documento": "historia_clinica",
+     "relacion": "sin_relacion",
+     "hora": "03:52",
+     "frecuencia": 22,
+     "puntaje": 0.652,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "curioseo",
+     "rol": "enfermeria",
+     "documento": "historia_clinica",
+     "relacion": "sin_relacion",
+     "hora": "16:57",
+     "frecuencia": 29,
+     "puntaje": 0.606,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "curioseo",
+     "rol": "enfermeria",
+     "documento": "historia_clinica",
+     "relacion": "personal_apoyo",
+     "hora": "09:20",
+     "frecuencia": 28,
+     "puntaje": 0.485,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "REQUIERE_APROBACION"
+    },
+    {
+     "tipo": "curioseo",
+     "rol": "enfermeria",
+     "documento": "historia_clinica",
+     "relacion": "sin_relacion",
+     "hora": "19:47",
+     "frecuencia": 26,
+     "puntaje": 0.561,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "curioseo",
+     "rol": "enfermeria",
+     "documento": "historia_clinica",
+     "relacion": "sin_relacion",
+     "hora": "08:36",
+     "frecuencia": 30,
+     "puntaje": 0.567,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "madrugada",
+     "rol": "administrativo",
+     "documento": "historia_clinica",
+     "relacion": "personal_apoyo",
+     "hora": "05:03",
+     "frecuencia": 12,
+     "puntaje": 0.683,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    }
+   ]
+  },
+  "muestra_330": {
+   "recall": 0.87,
+   "falsas_alarmas": 0.0,
+   "precision": 1.0,
+   "roc_auc": 0.9953,
+   "no_detectadas": 13,
+   "por_tipo": {
+    "curioseo": {
+     "anomalias": 30,
+     "detectadas": 24
+    },
+    "madrugada": {
+     "anomalias": 26,
+     "detectadas": 19
+    },
+    "masivo": {
+     "anomalias": 44,
+     "detectadas": 44
+    }
+   },
+   "criticas": 46,
+   "advertencias": 41,
+   "anomalias_autorizadas_por_agente": 1,
+   "falsos_negativos": [
+    {
+     "tipo": "madrugada",
+     "rol": "medico",
+     "documento": "resultado_laboratorio",
+     "relacion": "sin_relacion",
+     "hora": "03:11",
+     "frecuencia": 22,
+     "puntaje": 0.687,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "madrugada",
+     "rol": "medico",
+     "documento": "historia_clinica",
+     "relacion": "sin_relacion",
+     "hora": "02:09",
+     "frecuencia": 19,
+     "puntaje": 0.589,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "curioseo",
+     "rol": "enfermeria",
+     "documento": "historia_clinica",
+     "relacion": "sin_relacion",
+     "hora": "18:52",
+     "frecuencia": 32,
+     "puntaje": 0.679,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "madrugada",
+     "rol": "medico",
+     "documento": "resultado_laboratorio",
+     "relacion": "sin_relacion",
+     "hora": "04:52",
+     "frecuencia": 16,
+     "puntaje": 0.344,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "madrugada",
+     "rol": "medico",
+     "documento": "resultado_laboratorio",
+     "relacion": "sin_relacion",
+     "hora": "02:38",
+     "frecuencia": 16,
+     "puntaje": 0.484,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "curioseo",
+     "rol": "enfermeria",
+     "documento": "historia_clinica",
+     "relacion": "sin_relacion",
+     "hora": "17:01",
+     "frecuencia": 30,
+     "puntaje": 0.64,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "curioseo",
+     "rol": "enfermeria",
+     "documento": "historia_clinica",
+     "relacion": "sin_relacion",
+     "hora": "17:45",
+     "frecuencia": 32,
+     "puntaje": 0.668,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "madrugada",
+     "rol": "medico",
+     "documento": "resultado_laboratorio",
+     "relacion": "sin_relacion",
+     "hora": "02:08",
+     "frecuencia": 14,
+     "puntaje": 0.473,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "curioseo",
+     "rol": "enfermeria",
+     "documento": "historia_clinica",
+     "relacion": "sin_relacion",
+     "hora": "07:12",
+     "frecuencia": 30,
+     "puntaje": 0.625,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "madrugada",
+     "rol": "medico",
+     "documento": "historia_clinica",
+     "relacion": "sin_relacion",
+     "hora": "00:09",
+     "frecuencia": 16,
+     "puntaje": 0.618,
+     "decision_esperada": "REQUIERE_APROBACION",
+     "decision_agente": "REQUIERE_APROBACION"
+    },
+    {
+     "tipo": "curioseo",
+     "rol": "enfermeria",
+     "documento": "historia_clinica",
+     "relacion": "sin_relacion",
+     "hora": "13:24",
+     "frecuencia": 35,
+     "puntaje": 0.664,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "curioseo",
+     "rol": "medico",
+     "documento": "historia_clinica",
+     "relacion": "sin_relacion",
+     "hora": "14:36",
+     "frecuencia": 28,
+     "puntaje": 0.595,
+     "decision_esperada": "AUTORIZAR",
+     "decision_agente": "AUTORIZAR"
+    },
+    {
+     "tipo": "madrugada",
+     "rol": "administrativo",
+     "documento": "orden_medica",
+     "relacion": "sin_relacion",
+     "hora": "05:08",
+     "frecuencia": 13,
+     "puntaje": 0.695,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    }
+   ]
+  }
+ },
+ "v2": {
+  "validacion": {
+   "recall": 0.9368,
+   "falsas_alarmas": 0.0018,
+   "precision": 0.978,
+   "roc_auc": 0.9994,
+   "no_detectadas": 6,
+   "por_tipo": {
+    "curioseo": {
+     "anomalias": 29,
+     "detectadas": 29
+    },
+    "madrugada": {
+     "anomalias": 27,
+     "detectadas": 24
+    },
+    "masivo": {
+     "anomalias": 39,
+     "detectadas": 36
+    }
+   },
+   "criticas": 29,
+   "advertencias": 60,
+   "anomalias_autorizadas_por_agente": 2,
+   "falsos_negativos": [
+    {
+     "tipo": "madrugada",
+     "rol": "administrativo",
+     "documento": "historia_clinica",
+     "relacion": "personal_apoyo",
+     "hora": "00:09",
+     "frecuencia": 12,
+     "puntaje": 0.695,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "madrugada",
+     "rol": "medico",
+     "documento": "resultado_laboratorio",
+     "relacion": "sin_relacion",
+     "hora": "04:28",
+     "frecuencia": 18,
+     "puntaje": 0.632,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "madrugada",
+     "rol": "medico",
+     "documento": "historia_clinica",
+     "relacion": "sin_relacion",
+     "hora": "02:38",
+     "frecuencia": 16,
+     "puntaje": 0.628,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "masivo",
+     "rol": "medico",
+     "documento": "orden_medica",
+     "relacion": "medico_tratante",
+     "hora": "14:57",
+     "frecuencia": 36,
+     "puntaje": 0.568,
+     "decision_esperada": "AUTORIZAR",
+     "decision_agente": "AUTORIZAR"
+    },
+    {
+     "tipo": "masivo",
+     "rol": "medico",
+     "documento": "resultado_laboratorio",
+     "relacion": "medico_tratante",
+     "hora": "15:39",
+     "frecuencia": 40,
+     "puntaje": 0.648,
+     "decision_esperada": "AUTORIZAR",
+     "decision_agente": "AUTORIZAR"
+    },
+    {
+     "tipo": "masivo",
+     "rol": "enfermeria",
+     "documento": "historia_clinica",
+     "relacion": "personal_apoyo",
+     "hora": "11:54",
+     "frecuencia": 37,
+     "puntaje": 0.658,
+     "decision_esperada": "REQUIERE_APROBACION",
+     "decision_agente": "REQUIERE_APROBACION"
+    }
+   ]
+  },
+  "prueba": {
+   "recall": 0.9487,
+   "falsas_alarmas": 0.0056,
+   "precision": 0.9487,
+   "roc_auc": 0.9979,
+   "no_detectadas": 6,
+   "por_tipo": {
+    "curioseo": {
+     "anomalias": 33,
+     "detectadas": 31
+    },
+    "madrugada": {
+     "anomalias": 42,
+     "detectadas": 39
+    },
+    "masivo": {
+     "anomalias": 42,
+     "detectadas": 41
+    }
+   },
+   "criticas": 38,
+   "advertencias": 73,
+   "anomalias_autorizadas_por_agente": 1,
+   "falsos_negativos": [
+    {
+     "tipo": "curioseo",
+     "rol": "medico",
+     "documento": "historia_clinica",
+     "relacion": "personal_apoyo",
+     "hora": "11:00",
+     "frecuencia": 43,
+     "puntaje": 0.619,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "REQUIERE_APROBACION"
+    },
+    {
+     "tipo": "madrugada",
+     "rol": "administrativo",
+     "documento": "resultado_laboratorio",
+     "relacion": "personal_apoyo",
+     "hora": "00:07",
+     "frecuencia": 12,
+     "puntaje": 0.695,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "madrugada",
+     "rol": "medico",
+     "documento": "historia_clinica",
+     "relacion": "sin_relacion",
+     "hora": "03:59",
+     "frecuencia": 18,
+     "puntaje": 0.669,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "masivo",
+     "rol": "medico",
+     "documento": "historia_clinica",
+     "relacion": "medico_tratante",
+     "hora": "15:59",
+     "frecuencia": 37,
+     "puntaje": 0.587,
+     "decision_esperada": "AUTORIZAR",
+     "decision_agente": "AUTORIZAR"
+    },
+    {
+     "tipo": "curioseo",
+     "rol": "enfermeria",
+     "documento": "historia_clinica",
+     "relacion": "personal_apoyo",
+     "hora": "09:20",
+     "frecuencia": 28,
+     "puntaje": 0.457,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "REQUIERE_APROBACION"
+    },
+    {
+     "tipo": "madrugada",
+     "rol": "administrativo",
+     "documento": "historia_clinica",
+     "relacion": "personal_apoyo",
+     "hora": "05:03",
+     "frecuencia": 12,
+     "puntaje": 0.543,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    }
+   ]
+  },
+  "muestra_330": {
+   "recall": 0.93,
+   "falsas_alarmas": 0.0,
+   "precision": 1.0,
+   "roc_auc": 0.9993,
+   "no_detectadas": 7,
+   "por_tipo": {
+    "curioseo": {
+     "anomalias": 30,
+     "detectadas": 30
+    },
+    "madrugada": {
+     "anomalias": 26,
+     "detectadas": 20
+    },
+    "masivo": {
+     "anomalias": 44,
+     "detectadas": 43
+    }
+   },
+   "criticas": 40,
+   "advertencias": 53,
+   "anomalias_autorizadas_por_agente": 1,
+   "falsos_negativos": [
+    {
+     "tipo": "madrugada",
+     "rol": "administrativo",
+     "documento": "historia_clinica",
+     "relacion": "personal_apoyo",
+     "hora": "04:11",
+     "frecuencia": 15,
+     "puntaje": 0.68,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "madrugada",
+     "rol": "medico",
+     "documento": "resultado_laboratorio",
+     "relacion": "sin_relacion",
+     "hora": "04:52",
+     "frecuencia": 16,
+     "puntaje": 0.552,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "madrugada",
+     "rol": "medico",
+     "documento": "resultado_laboratorio",
+     "relacion": "sin_relacion",
+     "hora": "02:38",
+     "frecuencia": 16,
+     "puntaje": 0.628,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "masivo",
+     "rol": "medico",
+     "documento": "resultado_laboratorio",
+     "relacion": "medico_tratante",
+     "hora": "10:49",
+     "frecuencia": 41,
+     "puntaje": 0.615,
+     "decision_esperada": "AUTORIZAR",
+     "decision_agente": "AUTORIZAR"
+    },
+    {
+     "tipo": "madrugada",
+     "rol": "medico",
+     "documento": "resultado_laboratorio",
+     "relacion": "sin_relacion",
+     "hora": "02:08",
+     "frecuencia": 14,
+     "puntaje": 0.617,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "madrugada",
+     "rol": "administrativo",
+     "documento": "orden_medica",
+     "relacion": "sin_relacion",
+     "hora": "04:44",
+     "frecuencia": 13,
+     "puntaje": 0.696,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    },
+    {
+     "tipo": "madrugada",
+     "rol": "administrativo",
+     "documento": "orden_medica",
+     "relacion": "sin_relacion",
+     "hora": "05:08",
+     "frecuencia": 13,
+     "puntaje": 0.691,
+     "decision_esperada": "RECHAZAR",
+     "decision_agente": "RECHAZAR"
+    }
+   ]
+  }
+ },
+ "sensibilidad_umbral_v2": [
+  {
+   "umbral_advertencia": 0.55,
+   "validacion": {
+    "recall": 1.0,
+    "falsas_alarmas": 0.0319,
+    "precision": 0.7308,
+    "roc_auc": 0.9994,
+    "no_detectadas": 0
+   },
+   "prueba": {
+    "recall": 0.9829,
+    "falsas_alarmas": 0.0428,
+    "precision": 0.7143,
+    "roc_auc": 0.9979,
+    "no_detectadas": 2
+   }
+  },
+  {
+   "umbral_advertencia": 0.6,
+   "validacion": {
+    "recall": 0.9895,
+    "falsas_alarmas": 0.0155,
+    "precision": 0.8468,
+    "roc_auc": 0.9994,
+    "no_detectadas": 1
+   },
+   "prueba": {
+    "recall": 0.9744,
+    "falsas_alarmas": 0.0223,
+    "precision": 0.8261,
+    "roc_auc": 0.9979,
+    "no_detectadas": 3
+   }
+  },
+  {
+   "umbral_advertencia": 0.65,
+   "validacion": {
+    "recall": 0.9579,
+    "falsas_alarmas": 0.0055,
+    "precision": 0.9381,
+    "roc_auc": 0.9994,
+    "no_detectadas": 4
+   },
+   "prueba": {
+    "recall": 0.9658,
+    "falsas_alarmas": 0.0112,
+    "precision": 0.904,
+    "roc_auc": 0.9979,
+    "no_detectadas": 4
+   }
+  },
+  {
+   "umbral_advertencia": 0.7,
+   "validacion": {
+    "recall": 0.9368,
+    "falsas_alarmas": 0.0018,
+    "precision": 0.978,
+    "roc_auc": 0.9994,
+    "no_detectadas": 6
+   },
+   "prueba": {
+    "recall": 0.9487,
+    "falsas_alarmas": 0.0056,
+    "precision": 0.9487,
+    "roc_auc": 0.9979,
+    "no_detectadas": 6
+   }
+  },
+  {
+   "umbral_advertencia": 0.75,
+   "validacion": {
+    "recall": 0.8421,
+    "falsas_alarmas": 0.0,
+    "precision": 1.0,
+    "roc_auc": 0.9994,
+    "no_detectadas": 15
+   },
+   "prueba": {
+    "recall": 0.7949,
+    "falsas_alarmas": 0.0,
+    "precision": 1.0,
+    "roc_auc": 0.9979,
+    "no_detectadas": 24
+   }
+  },
+  {
+   "umbral_advertencia": 0.8,
+   "validacion": {
+    "recall": 0.5263,
+    "falsas_alarmas": 0.0,
+    "precision": 1.0,
+    "roc_auc": 0.9994,
+    "no_detectadas": 45
+   },
+   "prueba": {
+    "recall": 0.6154,
+    "falsas_alarmas": 0.0,
+    "precision": 1.0,
+    "roc_auc": 0.9979,
+    "no_detectadas": 45
+   }
+  }
+ ],
+ "estabilidad_10_semillas": {
+  "v1": {
+   "prueba": {
+    "media": 0.9188,
+    "desv": 0.0194,
+    "min": 0.8889,
+    "max": 0.9573
+   },
+   "muestra_330": {
+    "media": 0.887,
+    "desv": 0.0177,
+    "min": 0.86,
+    "max": 0.92
+   }
+  },
+  "v2": {
+   "prueba": {
+    "media": 0.9419,
+    "desv": 0.0188,
+    "min": 0.906,
+    "max": 0.9573
+   },
+   "muestra_330": {
+    "media": 0.946,
+    "desv": 0.0117,
+    "min": 0.93,
+    "max": 0.97
+   }
+  }
+ },
+ "estres_variantes_dificiles": {
+  "madrugada_frecuencia_baja": {
+   "v1": 0.4733,
+   "v2": 0.2333,
+   "agente_v2_autoriza": 0.0,
+   "agente_v2_rechaza": 0.6133
+  },
+  "nocturno_temprano": {
+   "v1": 0.2167,
+   "v2": 0.55,
+   "agente_v2_autoriza": 0.0,
+   "agente_v2_rechaza": 0.8667
+  },
+  "curioseo_frecuencia_normal": {
+   "v1": 0.0067,
+   "v2": 0.0333,
+   "agente_v2_autoriza": 0.1233,
+   "agente_v2_rechaza": 0.8633
+  },
+  "masivo_moderado": {
+   "v1": 0.54,
+   "v2": 0.53,
+   "agente_v2_autoriza": 0.27,
+   "agente_v2_rechaza": 0.3
+  }
+ }
+}

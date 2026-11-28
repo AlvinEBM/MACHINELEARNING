@@ -1,0 +1,251 @@
+{
+ "total": 35,
+ "cumplen": 35,
+ "pruebas": [
+  {
+   "grupo": "A. Auditoría",
+   "prueba": "A1 cadena íntegra tras 50 registros",
+   "esperado": "íntegra, 50 verificados",
+   "obtenido": "íntegra=True, verificados=50",
+   "cumple": true
+  },
+  {
+   "grupo": "A. Auditoría",
+   "prueba": "A2 trigger bloquea UPDATE (root)",
+   "esperado": "error 1644",
+   "obtenido": "error 1644",
+   "cumple": true
+  },
+  {
+   "grupo": "A. Auditoría",
+   "prueba": "A2 trigger bloquea DELETE (root)",
+   "esperado": "error 1644",
+   "obtenido": "error 1644",
+   "cumple": true
+  },
+  {
+   "grupo": "A. Auditoría",
+   "prueba": "A3 usuario mínimo privilegio: UPDATE",
+   "esperado": "error 1142",
+   "obtenido": "error 1142",
+   "cumple": true
+  },
+  {
+   "grupo": "A. Auditoría",
+   "prueba": "A3 usuario mínimo privilegio: DELETE",
+   "esperado": "error 1142",
+   "obtenido": "error 1142",
+   "cumple": true
+  },
+  {
+   "grupo": "A. Auditoría",
+   "prueba": "A4 detecta modificación (id 7), borrado (id 20) e inserciones falsas (id 51 y 52)",
+   "esperado": "no íntegra; problemas en 7, 21, 51 y 52",
+   "obtenido": "íntegra=False, ids=[7, 21, 51, 52]",
+   "cumple": true
+  },
+  {
+   "grupo": "B. API",
+   "prueba": "B1 POST /api/evaluaracceso",
+   "esperado": "401 / 401 / 2xx o 404",
+   "obtenido": "401 / 401 / 200",
+   "cumple": true
+  },
+  {
+   "grupo": "B. API",
+   "prueba": "B1 POST /api/interpretar",
+   "esperado": "401 / 401 / 2xx o 404",
+   "obtenido": "401 / 401 / 200",
+   "cumple": true
+  },
+  {
+   "grupo": "B. API",
+   "prueba": "B1 GET /api/estadisticas",
+   "esperado": "401 / 401 / 2xx o 404",
+   "obtenido": "401 / 401 / 200",
+   "cumple": true
+  },
+  {
+   "grupo": "B. API",
+   "prueba": "B1 GET /api/auditoria",
+   "esperado": "401 / 401 / 2xx o 404",
+   "obtenido": "401 / 401 / 200",
+   "cumple": true
+  },
+  {
+   "grupo": "B. API",
+   "prueba": "B1 GET /api/alertas",
+   "esperado": "401 / 401 / 2xx o 404",
+   "obtenido": "401 / 401 / 200",
+   "cumple": true
+  },
+  {
+   "grupo": "B. API",
+   "prueba": "B1 PUT /api/alertas/1/revisar",
+   "esperado": "401 / 401 / 2xx o 404",
+   "obtenido": "401 / 401 / 404",
+   "cumple": true
+  },
+  {
+   "grupo": "B. API",
+   "prueba": "B2 tipo de documento inexistente",
+   "esperado": "422",
+   "obtenido": "422",
+   "cumple": true
+  },
+  {
+   "grupo": "B. API",
+   "prueba": "B2 relación inexistente",
+   "esperado": "422",
+   "obtenido": "422",
+   "cumple": true
+  },
+  {
+   "grupo": "B. API",
+   "prueba": "B2 hora imposible 25:99",
+   "esperado": "422",
+   "obtenido": "422",
+   "cumple": true
+  },
+  {
+   "grupo": "B. API",
+   "prueba": "B2 hora con texto",
+   "esperado": "422",
+   "obtenido": "422",
+   "cumple": true
+  },
+  {
+   "grupo": "B. API",
+   "prueba": "B2 frecuencia 0",
+   "esperado": "422",
+   "obtenido": "422",
+   "cumple": true
+  },
+  {
+   "grupo": "B. API",
+   "prueba": "B2 frecuencia excesiva",
+   "esperado": "422",
+   "obtenido": "422",
+   "cumple": true
+  },
+  {
+   "grupo": "B. API",
+   "prueba": "B2 usuario negativo",
+   "esperado": "422",
+   "obtenido": "422",
+   "cumple": true
+  },
+  {
+   "grupo": "B. API",
+   "prueba": "B2 texto de más de 2000 caracteres",
+   "esperado": "422",
+   "obtenido": "422",
+   "cumple": true
+  },
+  {
+   "grupo": "B. API",
+   "prueba": "B3 inyección en el rol",
+   "esperado": "400 (rol no reconocido)",
+   "obtenido": "400",
+   "cumple": true
+  },
+  {
+   "grupo": "B. API",
+   "prueba": "B3 inyección en el texto de la solicitud",
+   "esperado": "200, +1 registro, texto guardado literal",
+   "obtenido": "200, +1, literal=True",
+   "cumple": true
+  },
+  {
+   "grupo": "B. API",
+   "prueba": "B3 inyección en el chat",
+   "esperado": "200 y la tabla intacta",
+   "obtenido": "200, filas=2",
+   "cumple": true
+  },
+  {
+   "grupo": "B. API",
+   "prueba": "B4 límite de registros acotado",
+   "esperado": "≤ 500",
+   "obtenido": "2",
+   "cumple": true
+  },
+  {
+   "grupo": "B. API",
+   "prueba": "B4 /health sin detalles internos",
+   "esperado": "sin rutas ni errores",
+   "obtenido": "['base_auditoria', 'cadena_integridad', 'clave_api', 'estado', 'modelos', 'ok']",
+   "cumple": true
+  },
+  {
+   "grupo": "B. API",
+   "prueba": "B4 cadena íntegra tras las pruebas",
+   "esperado": "íntegra",
+   "obtenido": "True",
+   "cumple": true
+  },
+  {
+   "grupo": "D. Modelos",
+   "prueba": "D1 archivo de modelo alterado",
+   "esperado": "no se carga",
+   "obtenido": "rechazado por huella SHA-256",
+   "cumple": true
+  },
+  {
+   "grupo": "C. Backend",
+   "prueba": "C sin token",
+   "esperado": 401,
+   "obtenido": "401",
+   "cumple": true
+  },
+  {
+   "grupo": "C. Backend",
+   "prueba": "C firma con otro secreto",
+   "esperado": 401,
+   "obtenido": "401",
+   "cumple": true
+  },
+  {
+   "grupo": "C. Backend",
+   "prueba": "C alg none",
+   "esperado": 401,
+   "obtenido": "401",
+   "cumple": true
+  },
+  {
+   "grupo": "C. Backend",
+   "prueba": "C token vencido",
+   "esperado": 401,
+   "obtenido": "401",
+   "cumple": true
+  },
+  {
+   "grupo": "C. Backend",
+   "prueba": "C PACIENTE pide documentos",
+   "esperado": 403,
+   "obtenido": "403",
+   "cumple": true
+  },
+  {
+   "grupo": "C. Backend",
+   "prueba": "C MEDICO pide la auditoría",
+   "esperado": 403,
+   "obtenido": "403",
+   "cumple": true
+  },
+  {
+   "grupo": "C. Backend",
+   "prueba": "C ENFERMERIA aprueba solicitudes",
+   "esperado": 403,
+   "obtenido": "403",
+   "cumple": true
+  },
+  {
+   "grupo": "C. Backend",
+   "prueba": "C ADMIN pide la auditoría",
+   "esperado": 200,
+   "obtenido": "200",
+   "cumple": true
+  }
+ ]
+}

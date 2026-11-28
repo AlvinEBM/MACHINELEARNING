@@ -17,3 +17,4 @@ locust>=2.20
 simpy>=4.1
 psutil>=5.9
 gunicorn>=22.0 ; platform_system != "Windows"
+PyJWT>=2.8

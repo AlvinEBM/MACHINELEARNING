@@ -1,0 +1,20 @@
+{
+ "insercion": {
+  "sin_cadena": {
+   "media_ms": 1.62,
+   "p95_ms": 2.2,
+   "n": 600
+  },
+  "con_cadena": {
+   "media_ms": 2.9,
+   "p95_ms": 3.76,
+   "n": 600
+  }
+ },
+ "verificacion": {
+  "integra": true,
+  "registros_verificados": 2100,
+  "registros_anteriores_sin_cadena": 1275282,
+  "segundos": 1.23
+ }
+}

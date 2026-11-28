@@ -12,6 +12,7 @@ API del agente de IA (Tabla 11 del informe).
 Ejecutar:  uvicorn src.api:app --reload --port 8000
 Documentación interactiva (Swagger): http://localhost:8000/docs
 """
+import hmac
 import os
 from typing import Literal, Optional
 
@@ -28,7 +29,12 @@ app = FastAPI(
                 "Regresión Logística.",
     version="1.0.0",
 )
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+# Solo el backend de CareNest llama al agente; los orígenes permitidos se configuran con AGENTE_CORS_ORIGINS
+# (separados por comas). Sin la variable, no se habilita CORS para ningún navegador.
+_origenes = [o.strip() for o in os.getenv("AGENTE_CORS_ORIGINS", "").split(",") if o.strip()]
+if _origenes:
+    app.add_middleware(CORSMiddleware, allow_origins=_origenes, allow_methods=["GET", "POST", "PUT"],
+                       allow_headers=["Content-Type", "X-API-Key"])
 
 _agente: AgenteAcceso | None = None
 API_KEY = os.getenv("AGENTE_API_KEY")  # opcional: clave compartida con el backend de CareNest
@@ -51,27 +57,35 @@ def precargar_modelos():
         print(f"[agente] no se pudieron precargar los modelos: {e}")
 
 
+if not API_KEY:
+    print("[agente] AVISO: AGENTE_API_KEY no está definida; la API acepta solicitudes sin clave "
+          "(solo para desarrollo local).")
+
+
 def verificar_clave(x_api_key: Optional[str] = Header(default=None)):
-    if API_KEY and x_api_key != API_KEY:
+    # comparación en tiempo constante para no revelar la clave por diferencias de tiempo
+    if API_KEY and not hmac.compare_digest((x_api_key or "").encode(), API_KEY.encode()):
         raise HTTPException(status_code=401, detail="Clave de API inválida")
 
 
 class SolicitudAcceso(BaseModel):
-    usuario_id: int = Field(..., examples=[7])
+    usuario_id: int = Field(..., ge=1, examples=[7])
     rol: str = Field(..., description="MEDICO, ENFERMERIA, ADMISION, ADMIN (o medico, enfermeria, administrativo, administrador)",
                      examples=["MEDICO"])
     tipo_documento: Literal["historia_clinica", "resultado_laboratorio", "orden_medica"]
     relacion_paciente: Literal["medico_tratante", "personal_apoyo", "sin_relacion"]
     autorizacion_excepcional: bool = False
-    documento_id: Optional[int] = None
-    paciente_id: Optional[int] = None
-    hora_acceso: Optional[str] = Field(None, pattern=r"^\d{2}:\d{2}$", description="HH:MM; si se omite, la hora actual de Lima")
-    frecuencia_accesos: Optional[int] = Field(None, ge=1, description="Si se omite, se calcula de la auditoría (última hora)")
-    solicitud_texto: Optional[str] = None
+    documento_id: Optional[int] = Field(None, ge=1)
+    paciente_id: Optional[int] = Field(None, ge=1)
+    hora_acceso: Optional[str] = Field(None, pattern=r"^([01]\d|2[0-3]):[0-5]\d$",
+                                       description="HH:MM; si se omite, la hora actual de Lima")
+    frecuencia_accesos: Optional[int] = Field(None, ge=1, le=10000,
+                                              description="Si se omite, se calcula de la auditoría (última hora)")
+    solicitud_texto: Optional[str] = Field(None, max_length=2000)
 
 
 class SolicitudTexto(BaseModel):
-    mensaje: str = Field(..., examples=["Necesito la historia clínica del paciente Juan Perez porque soy su médico tratante"])
+    mensaje: str = Field(..., min_length=1, max_length=2000, examples=["Necesito la historia clínica del paciente Juan Perez porque soy su médico tratante"])
 
 
 @app.get("/health")
@@ -79,9 +93,10 @@ def health():
     try:
         a = agente()
         return {"ok": True, "estado": "operativo", "modelos": ["arbol_decision", "isolation_forest", "regresion_logistica"],
-                "base_auditoria": a.auditoria.engine.url.get_backend_name()}
-    except Exception as e:  # modelos no entrenados o BD inaccesible
-        return {"ok": False, "estado": "error", "detalle": str(e)}
+                "base_auditoria": a.auditoria.engine.url.get_backend_name(),
+                "cadena_integridad": a.auditoria.encadenado, "clave_api": bool(API_KEY)}
+    except Exception:  # modelos no entrenados o BD inaccesible (el detalle no se expone)
+        return {"ok": False, "estado": "error"}
 
 
 @app.post("/api/evaluaracceso", dependencies=[Depends(verificar_clave)])

@@ -236,6 +236,14 @@ def main():
           f"F1={i['f1']:.4f}  FPR={i['tasa_falsos_positivos']:.4f}  AUC={i['roc_auc']:.4f}")
     print(f"Modelos guardados en {MODELS_DIR}")
     print("=" * 64)
+    registrar_huellas()
+
+
+def registrar_huellas():
+    """Huellas SHA-256 de los modelos: el agente se niega a cargar un archivo alterado (src/integridad.py)."""
+    import hashlib
+    huellas = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(MODELS_DIR.glob("*.pkl"))}
+    (MODELS_DIR / "huellas_modelos.json").write_text(json.dumps(huellas, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":

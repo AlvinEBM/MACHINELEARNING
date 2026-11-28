@@ -20,6 +20,7 @@
 // =================================================================
 import { Request, Response, NextFunction, RequestHandler } from 'express';
 import jwt from 'jsonwebtoken';
+import { JWT_ALGORITMO, obtenerSecretoJWT } from '../config/jwt.config';
 import { plainToInstance } from 'class-transformer';
 import { validate, ValidationError } from 'class-validator';
 
@@ -70,10 +71,9 @@ export const authHandler = (opts: AuthHandlerOptions = {}): RequestHandler => {
 
         let payload: { id: number; rol: Rol };
         try {
-            payload = jwt.verify(
-                token,
-                process.env.JWT_SECRET || 'secret',
-            ) as { id: number; rol: Rol };
+            payload = jwt.verify(token, obtenerSecretoJWT(), {
+                algorithms: [JWT_ALGORITMO],
+            }) as { id: number; rol: Rol };
         } catch (error) {
             return res.status(401).json({
                 ok: false,

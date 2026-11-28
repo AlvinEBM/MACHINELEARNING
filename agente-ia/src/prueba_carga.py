@@ -17,6 +17,7 @@ servidor (API) y de la base de datos (mysqld). Ese tiempo es la demanda de servi
 simulación (src/simulacion_carga.py).
 """
 import argparse
+import os
 import asyncio
 import json
 import random
@@ -38,6 +39,10 @@ def _cuerpos(n, semilla=7):
     return [{"usuario_id": rng.randint(1000, 1049), "rol": ROL_API[r.rol_usuario], "tipo_documento": r.tipo_documento,
              "relacion_paciente": r.relacion_paciente, "autorizacion_excepcional": bool(r.autorizacion_excepcional),
              "hora_acceso": r.hora_acceso} for r in filas]
+
+
+# si el agente exige clave de API, se toma de AGENTE_API_KEY
+CABECERAS = {"X-API-Key": os.environ["AGENTE_API_KEY"]} if os.getenv("AGENTE_API_KEY") else {}
 
 
 def _percentil(v, p):
@@ -76,7 +81,7 @@ async def nivel(url, concurrencia, cuerpos, medir_cpu=False):
             c = cola.get_nowait()
             t = time.perf_counter()
             try:
-                r = await cliente.post(f"{url}/api/evaluaracceso", json=c)
+                r = await cliente.post(f"{url}/api/evaluaracceso", json=c, headers=CABECERAS)
                 if r.status_code != 200:
                     errores += 1
             except httpx.HTTPError:

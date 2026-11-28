@@ -30,16 +30,16 @@
     },
     "isolation_forest": {
       "recall": {
-        "media": 0.9117,
-        "desv": 0.0286,
-        "min": 0.8608,
-        "max": 0.9404
+        "media": 0.9597,
+        "desv": 0.0273,
+        "min": 0.9051,
+        "max": 0.9748
       },
       "tasa_falsos_positivos": {
-        "media": 0.0116,
-        "desv": 0.0017,
-        "min": 0.0084,
-        "max": 0.0132
+        "media": 0.0041,
+        "desv": 0.0025,
+        "min": 0.0014,
+        "max": 0.0071
       }
     }
   },
@@ -75,7 +75,7 @@
       "autorizacion_legitimos": 1.0,
       "rechazo_no_autorizados": 1.0,
       "anomalias_autorizadas": 1,
-      "anomalias_detectadas": 87
+      "anomalias_detectadas": 93
     },
     "n_normales": 230,
     "n_anomalias": 100,
@@ -129,12 +129,12 @@
     "eventos": 1192,
     "normales": 1075,
     "anomalos": 117,
-    "exactitud_normales": 0.9749,
-    "errores_normales": 27,
+    "exactitud_normales": 0.9758,
+    "errores_normales": 26,
     "errores_normales_con_ruido": 26,
-    "exactitud_normales_sin_ruido": 0.999,
-    "autorizacion_legitimos": 0.9624,
+    "exactitud_normales_sin_ruido": 1.0,
+    "autorizacion_legitimos": 0.9651,
     "rechazo_no_autorizados": 0.9908,
-    "anomalias_autorizadas": 0
+    "anomalias_autorizadas": 1
   }
 }

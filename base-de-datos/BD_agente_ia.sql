@@ -11,6 +11,7 @@
 --   4) access_requests    -> solicitudes de autorización excepcional
 --   5) access_logs        -> auditoría inmutable de cada decisión del agente
 --   6) anomaly_alerts     -> alertas de comportamiento anómalo
+--      audit_chain        -> cabeza de la cadena de integridad de access_logs
 --   7) Datos de prueba (personal, pacientes, documentos y citas) — todos ficticios
 --
 -- Usuarios nuevos (contraseña de todos: admin123):
@@ -130,6 +131,19 @@ CREATE TABLE IF NOT EXISTS `anomaly_alerts` (
   PRIMARY KEY (`id_alerta`),
   KEY `idx_alerta_log` (`id_log`),
   CONSTRAINT `anomaly_alerts_ibfk_log` FOREIGN KEY (`id_log`) REFERENCES `access_logs` (`id_log`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Cadena de integridad HMAC-SHA256 (la calcula el microservicio del agente con AGENTE_AUDIT_KEY)
+SET @existe = (SELECT COUNT(*) FROM information_schema.COLUMNS
+               WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'access_logs' AND COLUMN_NAME = 'hash_registro');
+SET @sql = IF(@existe = 0, 'ALTER TABLE `access_logs` ADD COLUMN `hash_anterior` varchar(64) DEFAULT NULL, ADD COLUMN `hash_registro` varchar(64) DEFAULT NULL', 'DO 0');
+PREPARE st FROM @sql; EXECUTE st; DEALLOCATE PREPARE st;
+
+CREATE TABLE IF NOT EXISTS `audit_chain` (
+  `id`             int NOT NULL,
+  `ultimo_id_log`  int DEFAULT NULL,
+  `ultimo_hash`    varchar(64) NOT NULL,
+  PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- Registro inmutable: nadie puede modificar ni borrar la auditoría

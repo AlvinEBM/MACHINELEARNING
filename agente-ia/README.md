@@ -17,12 +17,19 @@ Solicitud ──► NLP (español) ──► Fase 1: Árbol de Decisión      (�
 |---|---|
 | `src/reglas.py` | Matriz de roles y permisos (etiqueta esperada de cada evento) |
 | `src/generar_dataset.py` | Dataset sintético de eventos de acceso y escenarios de la Tabla 3 |
-| `src/preprocesamiento.py` | One-Hot Encoding, hora decimal, StandardScaler, desviación por rol |
+| `src/preprocesamiento.py` | One-Hot Encoding, hora decimal y cíclica, StandardScaler, desviación por rol, frecuencia sin relación |
 | `src/entrenar.py` | Entrenamiento 70/15/15 de los tres modelos, métricas y figuras |
 | `src/anomalia.py` | Puntaje de anomalía normalizado entre 0 y 1 |
 | `src/agente.py` | Clase `AgenteAcceso` con `procesar_solicitud()` (Algoritmo 1) |
-| `src/nlp.py` | Interpretación de solicitudes en español (NLTK Snowball + diccionario médico) |
-| `src/auditoria.py` | Registro de auditoría con SQLAlchemy (`AccessLog`, `AnomalyAlert`) |
+| `src/nlp.py` | Interpretación de solicitudes en español, versión 2 (abreviaturas, tipeo, negaciones, varios documentos) |
+| `src/nlp_v1.py` | Versión 1 del lenguaje natural (solo para comparar) |
+| `src/auditoria.py` | Auditoría con SQLAlchemy y cadena de integridad HMAC-SHA256 (`AccessLog`, `AuditChain`, `AnomalyAlert`) |
+| `src/integridad.py` | Carga de modelos solo si su huella SHA-256 coincide (`models/huellas_modelos.json`) |
+| `src/verificar_auditoria.py` | Recalcula la cadena de la auditoría e informa el primer registro alterado |
+| `src/analisis_anomalias.py` | Falsos negativos de Isolation Forest, selección de atributos, semillas y prueba de estrés |
+| `src/analisis_robustez.py` | Robustez frente a 12 variantes de los supuestos del generador (reentrenando) |
+| `src/frases_nlp_prueba.py` / `src/evaluar_nlp_prueba.py` | 100 frases de prueba congeladas y evaluación v1 vs v2 |
+| `src/prueba_seguridad.py` | 35 pruebas de seguridad: auditoría en MySQL, API, backend (JWT/roles) y modelos |
 | `src/api.py` | API FastAPI |
 | `src/evaluar.py` | Evaluación del agente completo con los criterios de éxito |
 | `notebooks/entrenamiento_y_evaluacion.ipynb` | Notebook ejecutado con todo el proceso y sus salidas |
@@ -43,7 +50,13 @@ python -m src.entrenar           # 2. entrena y guarda los modelos
 python -m src.evaluar            # 3. evalúa los criterios de éxito (o --bd para leer la muestra desde MySQL)
 python -m src.analisis_resultados  # validación cruzada, análisis de errores y líneas base
 python -m src.analisis_complementario  # generación del dataset, ablación, sensibilidad de umbrales y flujo de anomalías
-python -m src.evaluar_nlp_ampliado    # 60 frases de mayor dificultad para el lenguaje natural
+python -m src.evaluar_nlp_ampliado    # 60 frases de mayor dificultad (conjunto de desarrollo del NLP)
+python -m src.evaluar_nlp_prueba      # 100 frases de prueba independientes: versión 1 frente a versión 2
+python -m src.analisis_anomalias      # falsos negativos de Isolation Forest y selección de atributos
+python -m src.analisis_robustez       # robustez frente a los supuestos del dataset (≈ 30 s)
+# seguridad (MySQL encendido; el backend en :3000 es opcional)
+python -m src.prueba_seguridad --mysql "mysql+pymysql://root:TU_CLAVE@localhost:3306" --backend http://localhost:3000 --jwt-secret TU_JWT_SECRET
+python -m src.verificar_auditoria     # verifica la cadena de integridad de access_logs
 # rendimiento con usuarios simultáneos (sección 4.3 del informe)
 # 1) servidor con la auditoría en MySQL (en Linux, con Gunicorn; tantos workers como núcleos)
 #    export AGENTE_DB_URL=mysql+pymysql://root:1234@localhost:3306/MachineCitasMedicasSanGenaro
@@ -74,8 +87,11 @@ MySQL de CareNest, copia `.env.example` como `.env` y define:
 AGENTE_DB_URL=mysql+pymysql://root:tu_clave@localhost:3306/MachineCitasMedicasSanGenaro
 ```
 
-Las tablas `access_logs` y `anomaly_alerts` se crean con `BD_agente_ia.sql`, que además impide
-modificar o borrar los registros de auditoría mediante triggers.
+Las tablas `access_logs`, `anomaly_alerts` y `audit_chain` se crean con `BD_agente_ia.sql`, que además impide
+modificar o borrar los registros de auditoría mediante triggers. Cada registro guarda un código HMAC-SHA256
+encadenado con el anterior; define `AGENTE_AUDIT_KEY` en `.env` (sin ella se usa SHA-256 sin clave) y
+verifica la cadena con `python -m src.verificar_auditoria`. En producción, usa el usuario de mínimo
+privilegio de `BD_seguridad_usuario_agente.sql` (solo SELECT e INSERT sobre `access_logs`).
 
 ## Endpoints
 
@@ -107,12 +123,12 @@ errores reales de registro, el 3 % de los eventos tiene la relación con el paci
 | Árbol de Decisión (profundidad 7, 32 hojas) | 97,65 % | 97,69 % | 97,65 % | 97,65 % |
 | Regresión Logística (ROC-AUC 0,992) | 97,65 % | 97,69 % | 97,65 % | 97,65 % |
 
-| Isolation Forest (conjunto de prueba) | Valor |
+| Isolation Forest, versión 2 (conjunto de prueba) | Valor |
 |---|---|
-| Recall de detección | 90,6 % |
-| Precisión | 92,2 % |
-| Tasa de falsos positivos | 0,8 % |
-| ROC-AUC | 0,995 |
+| Recall de detección | 94,9 % (versión 1: 90,6 %) |
+| Precisión | 94,9 % |
+| Tasa de falsos positivos | 0,56 % |
+| ROC-AUC | 0,998 |
 
 **Evaluación del agente completo (330 escenarios de la Tabla 3):**
 
@@ -120,16 +136,16 @@ errores reales de registro, el 3 % de los eventos tiene la relación con el paci
 |---|---|---|---|
 | Autorización correcta de accesos legítimos | ≥ 95 % | 100 % | Sí |
 | Rechazo de accesos no autorizados | ≥ 95 % | 100 % | Sí |
-| Detección de accesos anómalos | ≥ 90 % | 87 % | No |
+| Detección de accesos anómalos | ≥ 90 % | 93 % (versión 1: 87 %) | Sí |
 | Control de roles diferenciados | 100 % | 100 % | Sí |
 | Manejo de casos excepcionales | 100 % | 100 % | Sí |
-| Tiempo de respuesta | < 500 ms | máx. 19,0 ms (prom. 11,0 ms, ejecución con MySQL) | Sí |
+| Tiempo de respuesta | < 500 ms | máx. 23,6 ms (prom. 13,2 ms) | Sí |
 | Completitud de la auditoría | 100 % | 100 % | Sí |
-| Interpretación del lenguaje natural | ≥ 90 % | 100 % (40 frases) | Sí |
+| Interpretación del lenguaje natural | ≥ 90 % | 100 % (40 frases); 97 % en 100 frases de prueba independientes | Sí |
 
-De las 13 anomalías no detectadas, 11 fueron rechazadas igualmente por el Árbol de Decisión;
-solo 1 de las 100 anomalías terminó autorizada.
+De las 7 anomalías no detectadas, 6 fueron rechazadas por el Árbol de Decisión; solo 1 de las 100
+anomalías terminó autorizada. Seguridad: 35 de 35 pruebas aprobadas (`reports/prueba_seguridad.json`).
 
 > Limitación: los escenarios de evaluación no contienen ruido de registro, por eso el agente obtiene
-> 100 % en ellos; el 97,65 % del conjunto de prueba es la estimación más realista. Las 40 frases de
+> 100 % en ellos; el 97,65 % del conjunto de prueba es la estimación más realista. Las frases de
 > NLP fueron redactadas por el equipo y deberían ampliarse con frases reales del personal.

@@ -14,7 +14,6 @@ Uso:
                               relacion_paciente="medico_tratante", hora_acceso="10:30",
                               autorizacion_excepcional=False, frecuencia_accesos=6)
 """
-import pickle
 import time
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -22,6 +21,7 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 from .auditoria import Auditoria
+from .integridad import cargar_modelo
 from .config import (MODELS_DIR, UMBRAL_ANOMALIA_ADVERTENCIA, UMBRAL_ANOMALIA_CRITICO, UMBRAL_LR_APROBACION,
                      UMBRAL_LR_AUTORIZAR, ZONA_HORARIA)
 from .preprocesamiento import FEATURES_ARBOL, FEATURES_ISOLATION, FEATURES_LOGISTICA, NOMBRES_LEGIBLES
@@ -42,8 +42,8 @@ def _hhmm(h: float) -> str:
 
 
 def _cargar(nombre: str):
-    with open(MODELS_DIR / f"{nombre}.pkl", "rb") as f:
-        return pickle.load(f)
+    # verifica la huella SHA-256 del archivo antes de deserializarlo (src/integridad.py)
+    return cargar_modelo(MODELS_DIR / f"{nombre}.pkl")
 
 
 class AgenteAcceso:

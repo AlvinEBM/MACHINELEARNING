@@ -1,4 +1,5 @@
 import jwt from 'jsonwebtoken';
+import { JWT_ALGORITMO, obtenerSecretoJWT } from '../config/jwt.config';
 
 type Rol = 'PACIENTE' | 'ADMIN' | 'ADMISION' | 'MEDICO' | 'ENFERMERIA';
 
@@ -34,9 +35,9 @@ export class TokenBuilder {
     }
 
     firmar(): string {
-        const secret = process.env.JWT_SECRET || 'secret';
-        return jwt.sign(this.payload, secret, {
+        return jwt.sign(this.payload, obtenerSecretoJWT(), {
             expiresIn: this.expiracion,
+            algorithm: JWT_ALGORITMO,
         } as jwt.SignOptions);
     }
 }
